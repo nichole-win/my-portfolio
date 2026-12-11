@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import { categories, projects, type Project } from '../data'
+import { categories } from '../data'
+import { useLang } from '../i18n'
 import ProjectArt from './ProjectArt'
 import CaseStudy from './CaseStudy'
 import Reveal from './Reveal'
@@ -19,7 +20,9 @@ const spanClass: Record<string, string> = {
 
 export default function Projects() {
   const [filter, setFilter] = useState<(typeof categories)[number]>('All')
-  const [open, setOpen] = useState<Project | null>(null)
+  const { t, projects } = useLang()
+  const [openId, setOpenId] = useState<string | null>(null)
+  const open = projects.find((p) => p.id === openId)
   const opener = useRef<HTMLElement | null>(null)
   const shown = projects.filter((p) => filter === 'All' || p.category === filter)
 
@@ -28,21 +31,21 @@ export default function Projects() {
       <div className="shell">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="h-section">Projects and research</h2>
-            <p className="mt-3 text-muted">Open any one for the problem, approach and stack.</p>
+            <h2 className="h-section">{t.projectsHeading}</h2>
+            <p className="mt-3 text-muted">{t.projectsIntro}</p>
           </div>
-          <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1 rounded-lg border border-line p-1">
+          <div role="group" aria-label={t.filterLabel} className="flex flex-wrap gap-1 rounded-lg border border-line p-1">
             {categories.map((c) => (
               <button key={c} onClick={() => setFilter(c)} aria-pressed={filter === c}
                 className={`relative min-h-10 rounded-md px-3 text-sm font-semibold transition-colors ${filter === c ? 'text-on-accent' : 'text-muted hover:text-fg'}`}>
                 {filter === c && <motion.span layoutId="chip" className="absolute inset-0 rounded-md bg-accent" transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} />}
-                <span className="relative">{c}</span>
+                <span className="relative">{t.categories[c]}</span>
               </button>
             ))}
           </div>
         </Reveal>
 
-        <p className="sr-only" aria-live="polite">{shown.length} projects shown</p>
+        <p className="sr-only" aria-live="polite">{shown.length} {t.shown}</p>
         <ul className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-12">
           <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((p, i) => {
@@ -55,7 +58,7 @@ export default function Projects() {
                   className={`${spanClass[span]} ${odd ? 'md:col-span-2' : ''}`}>
                   <motion.button
                     whileHover={{ y: -3 }} whileTap={{ scale: 0.99 }}
-                    onClick={(e) => { opener.current = e.currentTarget; setOpen(p) }}
+                    onClick={(e) => { opener.current = e.currentTarget; setOpenId(p.id) }}
                     aria-haspopup="dialog"
                     className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-line bg-surface text-left transition-colors hover:border-line-hi hover:bg-surface-hi">
                     <div className="h-44 border-b border-line px-6 py-5"><ProjectArt kind={p.art} /></div>
@@ -66,7 +69,7 @@ export default function Projects() {
                       </div>
                       <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">{p.summary}</p>
                       <div className="mt-auto flex flex-wrap items-baseline justify-between gap-2 pt-6 font-mono text-xs text-muted">
-                        {p.metric ? <span><b className="text-base text-accent">{p.metric.value}</b> {p.metric.label}</span> : <span>{p.category}</span>}
+                        {p.metric ? <span><b className="text-base text-accent">{p.metric.value}</b> {p.metric.label}</span> : <span>{t.categories[p.category]}</span>}
                         <span>{p.date}</span>
                       </div>
                     </div>
@@ -78,7 +81,7 @@ export default function Projects() {
         </ul>
       </div>
       <AnimatePresence onExitComplete={() => opener.current?.focus()}>
-        {open && <CaseStudy key={open.id} project={open} onClose={() => setOpen(null)} />}
+        {open && <CaseStudy key={open.id} project={open} onClose={() => setOpenId(null)} />}
       </AnimatePresence>
     </section>
   )

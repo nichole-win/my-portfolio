@@ -165,7 +165,13 @@ export const projects: Project[] = [
   },
 ]
 
-export const timeline = [
+export interface TimelineGroup {
+  heading: string
+  items: { date: string; title: string; org: string; points: string[] }[]
+}
+export interface SkillGroup { domain: string; items: string[] }
+
+export const timeline: TimelineGroup[] = [
   {
     heading: 'Experience',
     items: [
@@ -195,7 +201,7 @@ export const timeline = [
   },
 ]
 
-export const skills = [
+export const skills: SkillGroup[] = [
   {
     domain: 'AI/ML & Parallel Computing',
     items: ['Python', 'PyTorch', 'TensorFlow', 'TensorRT', 'ONNX Runtime', 'Linear Regression', 'Random Forests', 'SVM', 'MPI', 'Multithreading', 'Streamlit'],

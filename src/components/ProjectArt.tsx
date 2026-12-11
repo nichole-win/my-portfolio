@@ -1,4 +1,5 @@
 import type { ArtKind } from '../data'
+import { useLang } from '../i18n'
 
 // Small diagrams, one per project. Decorative: every fact shown is also in the case study text.
 const t = { fontFamily: 'var(--font-mono)', fontSize: 10 } as const
@@ -7,20 +8,21 @@ const line = 'var(--line-hi)'
 const accent = 'var(--accent)'
 
 function Art({ kind }: { kind: ArtKind }) {
+  const labels = useLang().t.art
   switch (kind) {
     case 'deadlines':
       return (
         <>
           <path d="M20 70H300" stroke={line} />
           <path d="M20 70H190" stroke={accent} strokeWidth={2} />
-          {[[20, 'first seen'], [108, '24h'], [190, '72h'], [300, '14d']].map(([x, label], i) => (
+          {[[20, labels.firstSeen], [108, '24h'], [190, '72h'], [300, labels.days]].map(([x, label], i) => (
             <g key={label}>
               <path d={`M${x} 56V84`} stroke={i < 3 ? accent : line} />
               <circle cx={x} cy={70} r={4} fill={i < 3 ? accent : 'var(--surface)'} stroke={accent} />
               <text x={x} y={104} textAnchor={i === 0 ? 'start' : i === 3 ? 'end' : 'middle'} fill={muted} style={t}>{label}</text>
             </g>
           ))}
-          <text x={20} y={36} fill={muted} style={t}>CRA Art. 14 clock</text>
+          <text x={20} y={36} fill={muted} style={t}>{labels.clock}</text>
         </>
       )
     case 'scatter':
@@ -33,7 +35,7 @@ function Art({ kind }: { kind: ArtKind }) {
           <path d="M184 40 306 12V108L184 80Z" fill="var(--surface)" />
           <path d="M184 40 306 12M184 80 306 108" stroke={line} strokeDasharray="3 4" />
           <path d="M184 38V82" stroke="var(--fg)" strokeWidth={4} strokeLinecap="round" />
-          <text x={236} y={64} textAnchor="middle" fill={muted} style={t}>shadow</text>
+          <text x={236} y={64} textAnchor="middle" fill={muted} style={t}>{labels.shadow}</text>
         </>
       )
     case 'halving':
@@ -53,7 +55,7 @@ function Art({ kind }: { kind: ArtKind }) {
     case 'tiers':
       return (
         <>
-          {['unacceptable', 'high', 'limited', 'minimal'].map((label, i) => (
+          {labels.tiers.map((label, i) => (
             <g key={label}>
               <rect x={88 - i * 24} y={8 + i * 27} width={90 + i * 48} height={23} rx={3} fill="none" stroke={line} />
               <text x={133} y={23 + i * 27} textAnchor="middle" fill={muted} style={t}>{label}</text>
@@ -85,7 +87,7 @@ function Art({ kind }: { kind: ArtKind }) {
         <>
           <circle cx={160} cy={60} r={46} fill="none" stroke={accent} />
           {pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={6} fill="var(--surface)" stroke={muted} />)}
-          <text x={160} y={64} textAnchor="middle" fill={muted} style={t}>signer?</text>
+          <text x={160} y={64} textAnchor="middle" fill={muted} style={t}>{labels.signer}</text>
         </>
       )
     }

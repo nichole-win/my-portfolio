@@ -1,0 +1,157 @@
+import type { Project, TimelineGroup, SkillGroup } from './data'
+
+type ProjectText = Partial<Pick<Project, 'title' | 'subtitle' | 'summary' | 'date' | 'problem' | 'approach' | 'stack' | 'note'>> & {
+  metricLabel?: string
+  metricValue?: string
+  linkLabels?: string[]
+}
+
+export const projectsDe: Record<string, ProjectText> = {
+  firstseen: {
+    subtitle: 'Forge-App für Jira & Confluence zur Einhaltung des EU Cyber Resilience Act',
+    summary: 'Ermittelt, wann eine Organisation erstmals Hinweise auf eine aktiv ausgenutzte CVE hatte, und verfolgt ab diesem Zeitpunkt die Meldefristen nach Artikel 14.',
+    date: 'Dez. 2026 – heute',
+    metricLabel: 'Vitest-Tests',
+    problem: 'Nach Artikel 14 des EU Cyber Resilience Act gelten für die Meldung einer aktiv ausgenutzten Schwachstelle Fristen von 24 Stunden, 72 Stunden und 14 Tagen. Um sie einzuhalten, muss man wissen, wann die Organisation erstmals Hinweise hatte. Diese Hinweise sind über Tickets, Wiki-Verläufe und Abhängigkeitslisten verstreut.',
+    approach: [
+      'Full-Stack-App auf Atlassian Forge mit Forge KVS, asynchronen Event-Queues und Live-Triggern in Jira.',
+      'Durchsucht Jira-Vorgänge, den Seitenverlauf in Confluence und CycloneDX-SBOMs und gleicht sie mit den Feeds von OSV und CISA KEV ab.',
+      'Verfolgt die Fristen von 24 h, 72 h und 14 Tagen, mit berechtigungsabhängiger Prüfung der Nachweise.',
+      'Exportiert ein strukturiertes Compliance-Paket in Markdown.',
+    ],
+    note: 'Das Quellcode-Repository ist privat. Schreiben Sie mir für eine Vorführung.',
+  },
+  umbra: {
+    subtitle: 'AR-Lens für Strahlenschutztraining auf Snap Spectacles',
+    summary: 'Zeigt neuen Pflegekräften im Herzkatheterlabor in Originalgröße die Röntgenstreustrahlung, in der sie stehen, und wo eine Abschirmung wirklich schützt.',
+    date: 'Dez. 2026',
+    metricLabel: 'LEAF-Szenarien bestanden',
+    problem: 'Jeder Tritt auf das Röntgenpedal streut Strahlung vom Patienten in den Raum. Niemand sieht sie, und das Dosimeter meldet die Dosis erst etwa einen Monat später. Abschirmungen schützen nur in ihrem Schatten, und die stärker belastete Seite wandert, wenn der C-Bogen schwenkt.',
+    approach: [
+      'Entwickelt für den Hackathon „Learn AR with SPECS“: Die Streustrahlung breitet sich maßstabsgetreu auf dem Boden aus, mit dynamischen Schutzzonen hinter den Abschirmungen.',
+      'Eine einzige Dosisfunktion steuert Boden, Dosisring, Auswertung, Coach und Tests.',
+      'Quantitative Auswertung, räumliche 3D-Wiederholung, Coaching-Notizen per Spracheingabe und ein Prüfungsmodus.',
+      'Entwickelt mit Claude Code, dem CLAD-Plugin und dem Lens Studio MCP.',
+    ],
+    note: 'Ein Lehrmodell mit relativen Einheiten, weder Dosimeter noch Medizinprodukt. In der Vorschau von Lens Studio geprüft, noch nicht auf Spectacles-Hardware getestet.',
+    linkLabels: ['Quellcode auf GitHub', 'Auf YouTube ansehen'],
+  },
+  hackathon: {
+    title: 'KI-Agent für die Beschaffung',
+    summary: 'Prototyp eines KI-Agenten für die Beschaffung, in zwei Tagen von einem Dreierteam entworfen und gebaut.',
+    date: 'Nov. 2026',
+    metricValue: '3.',
+    metricLabel: 'Platz insgesamt',
+    problem: 'Die Aufgabe: einen KI-Agenten für die Beschaffung innerhalb eines zweitägigen Smart-City-Hackathons von der Idee zum funktionierenden Prototyp bringen.',
+    approach: [
+      'Im Dreierteam an Entwurf und Umsetzung mitgearbeitet.',
+      'Innerhalb der zwei Tage einen Prototyp des Beschaffungsagenten geliefert.',
+      'Den 3. Platz belegt.',
+    ],
+    stack: ['KI-Agent', 'Rapid Prototyping'],
+  },
+  hyperband: {
+    subtitle: 'Forschungsseminar und Simulation, ISMLL, Universität Hildesheim',
+    summary: 'Eine kritische Analyse von Hyperband, im Vergleich mit Random Search und Successive Halving bei sich kreuzenden Lernkurven.',
+    date: 'Okt. 2026 – heute',
+    metricLabel: 'Simulationsläufe',
+    problem: 'Multi-Fidelity-Verfahren sparen Rechenzeit, indem sie schwache Konfigurationen früh abbrechen. Kreuzen sich die Lernkurven, ist die frühe Rangfolge falsch, und die am Ende beste Konfiguration kann verworfen werden.',
+    approach: [
+      'Hyperband (Li et al., 2018) zusammen mit Successive Halving, BOHB, ASHA und DyHPO für das Data Analytics Seminar I analysiert.',
+      'hyperband_sim.py geschrieben: eine Python-Simulation mit 500 Läufen, die Random Search, aggressives Successive Halving und Hyperband bei sich kreuzenden Lernkurven vergleicht.',
+      'Empirisch bestätigt, dass sich die Absicherung von Hyperband über mehrere Brackets auszahlt, wenn frühe Rangfolgen versagen.',
+    ],
+    stack: ['Python', 'Simulation', 'Hyperband', 'Successive Halving', 'Random Search'],
+  },
+  'eu-ai-act': {
+    title: 'Risikosteuerung im EU AI Act',
+    subtitle: 'Hausarbeit im Fach Informationsethik, Universität Hildesheim',
+    summary: 'Schlägt ein zweistufiges hybrides Modell zur Risikosteuerung vor, das KI mit allgemeinem Verwendungszweck und die Risikokategorien der KI-Verordnung abdeckt.',
+    date: 'Hausarbeit',
+    problem: 'Die KI-Verordnung der EU ordnet KI-Systeme nach ihrem Einsatzzweck in Risikokategorien ein. KI-Modelle mit allgemeinem Verwendungszweck können vielen Zwecken dienen und lassen sich deshalb schwerer in dieses Schema einordnen.',
+    approach: [
+      'Die Risikokategorien der KI-Verordnung und ihren Umgang mit KI mit allgemeinem Verwendungszweck aus informationsethischer Sicht untersucht.',
+      'Ein zweistufiges hybrides Modell zur Risikosteuerung vorgeschlagen, das GPAI und die Risikokategorien umfasst.',
+    ],
+    stack: ['KI-Verordnung', 'GPAI', 'Risikosteuerung', 'Informationsethik'],
+  },
+  electsg: {
+    subtitle: 'Elektronisches Wahlsystem',
+    summary: 'Eine responsive Web-App für elektronische Wahlen, mit Penetrationstests, um Schwachstellen zu finden und zu beheben.',
+    date: 'Apr. – Sep. 2024',
+    metricLabel: 'Note „Distinction“',
+    problem: 'Bei Online-Wahlen muss jede Stimmabgabe anonym bleiben und die Wahl trotzdem überprüfbar sein, in einer Oberfläche, die man tatsächlich bedienen kann.',
+    approach: [
+      'Das responsive Frontend gebaut und an der Anbindung des Django-Backends mitgewirkt.',
+      'Das Systemdesign nutzt verknüpfbare Ringsignaturen und Ring Confidential Transactions.',
+      'Bei Web-Penetrationstests geholfen, Schwachstellen zu finden und zu beheben.',
+      'Unit- und Integrationstests durchgeführt. 80/100 für Sicherheitsdesign und Benutzbarkeit.',
+    ],
+    stack: ['React', 'Tailwind CSS', 'Bootstrap', 'Django', 'Penetrationstests'],
+    linkLabels: ['Quellcode auf GitHub'],
+  },
+  movies: {
+    title: 'Filmempfehlungssystem',
+    subtitle: 'Vorhersage von Bewertungen mit MovieLens',
+    summary: 'Sagt Filmbewertungen anhand von Profil- und Interessenähnlichkeit voraus und vergleicht drei Modellfamilien.',
+    date: 'Jan. – März 2024',
+    problem: 'Die meisten Menschen haben nur einen kleinen Teil aller Filme bewertet. Die Aufgabe ist, die fehlenden Bewertungen aus Nutzerprofilen und ähnlichen Interessen vorherzusagen.',
+    approach: [
+      'Merkmale zu Nutzerprofilen und Ähnlichkeit aus dem MovieLens-Datensatz aufbereitet.',
+      'Lineare Regression, Random Forest und Support Vector Machines trainiert und bewertet.',
+      'Ihre Leistung bei der Vorhersage von Bewertungen verglichen.',
+    ],
+    stack: ['MovieLens', 'Lineare Regression', 'Random Forest', 'SVM'],
+  },
+}
+
+export const timelineDe: TimelineGroup[] = [
+  {
+    heading: 'Berufserfahrung',
+    items: [
+      {
+        date: 'März – Mai 2025', title: 'IT-Praktikum', org: 'ALLROUNDERS Inc',
+        points: [
+          'Die Unternehmenswebsite allrounders.io eigenständig geplant, mit React, JavaScript und Tailwind CSS gebaut und veröffentlicht.',
+          'Mit dem Marketing Branding, Bildmaterial und Werbeinhalte unter engem Zeitplan abgestimmt.',
+          'Anwendungsdaten von Bubble.io auf eine eigene React-Plattform migriert.',
+        ],
+      },
+    ],
+  },
+  {
+    heading: 'Ausbildung',
+    items: [
+      { date: 'Apr. 2026 – heute', title: 'M.Sc. Data Analytics', org: 'Universität Hildesheim', points: [] },
+      { date: 'Okt. 2022 – Sep. 2024', title: 'B.Sc. Informatik (Cybersicherheit)', org: 'University of Wollongong, Standort Singapur', points: ['Abschluss mit „Distinction“, WAM 77,69.'] },
+      { date: 'Okt. 2021 – Sep. 2022', title: 'Diplom in Informationstechnologie', org: 'Singapore Institute of Management', points: ['CGPA 3,688 / 4,0.'] },
+    ],
+  },
+  {
+    heading: 'Auszeichnungen',
+    items: [
+      { date: '21. Nov. 2026', title: '3. Platz, Smart City Future Hackathon', org: 'Hi Zukunft Werk.Stadt, Hildesheim', points: ['Prototyp eines KI-Beschaffungsagenten, in zwei Tagen von einem Dreierteam gebaut.'] },
+    ],
+  },
+]
+
+export const skillsDe: SkillGroup[] = [
+  {
+    domain: 'KI/ML & Parallelrechnen',
+    items: ['Python', 'PyTorch', 'TensorFlow', 'TensorRT', 'ONNX Runtime', 'Lineare Regression', 'Random Forests', 'SVM', 'MPI', 'Multithreading', 'Streamlit'],
+  },
+  {
+    domain: 'Full-Stack & Systeme',
+    items: ['TypeScript', 'JavaScript', 'React', 'Tailwind CSS', 'Django', 'SQL', 'NoSQL', 'Atlassian Forge', 'Vitest', 'Lens Studio'],
+  },
+  {
+    domain: 'Sicherheit & Governance',
+    items: ['Cybersicherheit', 'Penetrationstests', 'EU Cyber Resilience Act', 'KI-Verordnung (EU AI Act)', 'CycloneDX SBOM', 'OSV / CISA KEV'],
+  },
+]
+
+export const languagesDe = [
+  ['Birmanisch', 'Muttersprache'],
+  ['Englisch', 'C1, Hören C2'],
+  ['Deutsch', 'A2'],
+]

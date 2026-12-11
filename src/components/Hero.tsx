@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowDown, Download, Mail } from 'lucide-react'
 import { profile } from '../data'
+import { useLang } from '../i18n'
 import { GithubIcon, LinkedinIcon } from './icons'
 import NodeMesh from './NodeMesh'
 
@@ -11,6 +12,8 @@ const rise = (delay: number) => ({
 })
 
 export default function Hero() {
+  const { t } = useLang()
+  const strong = (i: number) => <strong className="font-bold text-accent">{t.domains[i]}</strong>
   return (
     <section id="top" className="relative border-b border-line">
       <NodeMesh />
@@ -20,26 +23,24 @@ export default function Hero() {
             Nann Wutt <br className="hidden sm:block" />Yee Win
           </motion.h1>
           <motion.p {...rise(0.08)} className="mt-7 max-w-xl text-xl leading-snug sm:text-2xl">
-            I work where <strong className="font-bold text-accent">Data Analytics</strong>,{' '}
-            <strong className="font-bold text-accent">Cyber Security</strong> and{' '}
-            <strong className="font-bold text-accent">Trustworthy AI</strong> meet.
+            {t.heroLead}{strong(0)}, {strong(1)}{t.heroJoin}{strong(2)}{t.heroTail}
           </motion.p>
           <motion.p {...rise(0.14)} className="mt-4 max-w-xl leading-relaxed text-muted">
-            MSc Data Analytics student at the University of Hildesheim with a cyber security degree. I build compliance tooling, AR safety training and machine learning experiments, and study how AI should be governed.
+            {t.heroBody}
           </motion.p>
           <motion.div {...rise(0.2)} className="mt-9 flex flex-wrap gap-3">
-            <a className="btn btn-primary" href="#projects">View Projects<ArrowDown size={16} /></a>
-            <a className="btn bg-bg" href={profile.cv} download><Download size={16} />Download CV</a>
+            <a className="btn btn-primary" href="#projects">{t.viewProjects}<ArrowDown size={16} /></a>
+            <a className="btn bg-bg" href={profile.cv} download><Download size={16} />{t.downloadCv}</a>
             <a className="btn w-11 bg-bg !px-0" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><GithubIcon /></a>
             <a className="btn w-11 bg-bg !px-0" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><LinkedinIcon /></a>
-            <a className="btn w-11 bg-bg !px-0" href={`mailto:${profile.email}`} aria-label="Email" title="Email"><Mail size={16} /></a>
+            <a className="btn w-11 bg-bg !px-0" href={`mailto:${profile.email}`} aria-label={t.email} title={t.email}><Mail size={16} /></a>
           </motion.div>
         </div>
         <motion.figure {...rise(0.16)} className="w-full max-w-xs justify-self-center rounded-2xl border border-line-hi bg-surface p-2 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] lg:justify-self-end">
-          <img src={profile.photo} width={457} height={565} alt="Portrait of Nann Wutt Yee Win" fetchPriority="high" className="aspect-[4/5] w-full rounded-lg object-cover" />
+          <img src={profile.photo} width={457} height={565} alt={t.portrait} fetchPriority="high" className="aspect-[4/5] w-full rounded-lg object-cover" />
           <figcaption className="flex flex-wrap justify-between gap-x-4 px-2 pb-1 pt-3 font-mono text-xs text-muted">
-            <span>Hildesheim, DE</span>
-            <span>MSc, since 2026</span>
+            <span>{t.place}</span>
+            <span>{t.since}</span>
           </figcaption>
         </motion.figure>
       </div>
