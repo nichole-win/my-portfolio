@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+.claude
+.impeccable
+# source CV; the published copy lives in public/
+Nann Wutt Yee Win (3).pdf
