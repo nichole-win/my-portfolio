@@ -1,11 +1,14 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, X } from 'lucide-react'
 import type { Project } from '../data'
 import { useLang } from '../i18n'
+import DemoPlayer from '../demos/DemoPlayer'
+import { demos } from '../demos/registry'
 
 export default function CaseStudy({ project: p, onClose }: { project: Project; onClose: () => void }) {
   const { t } = useLang()
+  const [tab, setTab] = useState<'model' | 'video'>('model')
   const ref = useRef<HTMLDialogElement>(null)
   // showModal gives focus trapping, Escape and an inert background natively
   useEffect(() => {
@@ -28,11 +31,23 @@ export default function CaseStudy({ project: p, onClose }: { project: Project; o
             <h2 id="case-title" className="h-section">{p.title}</h2>
             <p className="mt-3 text-muted">{p.subtitle}</p>
 
-            {p.video && (
-              <iframe className="mt-8 aspect-video w-full rounded-lg border border-line" src={p.video} title={`${p.title}: ${t.demoVideo}`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin" />
-            )}
+            <div className="mt-8">
+              {p.video && (
+                <div role="tablist" className="mb-3 flex gap-1 rounded-lg border border-line p-1 text-sm font-semibold">
+                  {([['model', t.demo.model], ['video', t.demo.video]] as const).map(([id, name]) => (
+                    <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
+                      className={`min-h-10 flex-1 rounded-md px-3 transition-colors ${tab === id ? 'bg-accent text-on-accent' : 'text-muted hover:text-fg'}`}>{name}</button>
+                  ))}
+                </div>
+              )}
+              {tab === 'video' && p.video ? (
+                <iframe className="aspect-video w-full rounded-lg border border-line" src={p.video} title={`${p.title}: ${t.demoVideo}`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin" />
+              ) : (
+                <DemoPlayer make={demos[p.art]} interactive name={`${p.title}: ${t.demo.model}`} />
+              )}
+            </div>
 
             <Block title={t.problem}><p>{p.problem}</p></Block>
             <Block title={t.approach}>

@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { categories } from '../data'
 import { useLang } from '../i18n'
-import ProjectArt from './ProjectArt'
+import DemoPlayer from '../demos/DemoPlayer'
+import { demos } from '../demos/registry'
 import CaseStudy from './CaseStudy'
 import Reveal from './Reveal'
 
@@ -32,7 +33,7 @@ export default function Projects() {
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 className="h-section">{t.projectsHeading}</h2>
-            <p className="mt-3 text-muted">{t.projectsIntro}</p>
+            <p className="mt-3 text-muted">{t.projectsIntro2}</p>
           </div>
           <div role="group" aria-label={t.filterLabel} className="flex flex-wrap gap-1 rounded-lg border border-line p-1">
             {categories.map((c) => (
@@ -59,9 +60,9 @@ export default function Projects() {
                   <motion.button
                     whileHover={{ y: -3 }} whileTap={{ scale: 0.99 }}
                     onClick={(e) => { opener.current = e.currentTarget; setOpenId(p.id) }}
-                    aria-haspopup="dialog"
+                    aria-haspopup="dialog" data-cursor={t.cursor.open}
                     className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-line bg-surface text-left transition-colors hover:border-line-hi hover:bg-surface-hi">
-                    <div className="h-44 border-b border-line px-6 py-5"><ProjectArt kind={p.art} /></div>
+                    <div className="p-3 pb-0"><DemoPlayer make={demos[p.art]} interactive={false} name={`${p.title}: ${t.demo.live}`} /></div>
                     <div className="flex flex-1 flex-col p-6">
                       <div className="flex items-start justify-between gap-4">
                         <h3 className="text-xl font-bold tracking-tight">{p.title}</h3>
