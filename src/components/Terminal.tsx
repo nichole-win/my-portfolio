@@ -27,6 +27,9 @@ export default function Terminal() {
     else if (c === 'skills') out = T.skills
     else if (c === 'ls') out = T.ls
     else if (c === 'coffee' || c === 'tea') out = T.coffee
+    else if (c === 'cat' || c === 'meow') out = T.cat
+    else if (c === 'tars') out = T.tars
+    else if (c === 'offer' || c === 'godfather') out = T.offer
     else if (c === 'cv') { out = [T.opening('cv.pdf')]; act = () => { const a = document.createElement('a'); a.href = profile.cv; a.download = ''; a.click() } }
     else if (c === 'email') { out = [T.opening('mail')]; act = () => go(`mailto:${profile.email}`, false) }
     else if (c === 'github') { out = [T.opening('github')]; act = () => go(profile.github) }

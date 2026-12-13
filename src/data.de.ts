@@ -1,4 +1,4 @@
-import type { Project, TimelineGroup, SkillGroup } from './data'
+import type { Project, Entry, SkillGroup } from './data'
 
 type ProjectText = Partial<Pick<Project, 'title' | 'subtitle' | 'summary' | 'date' | 'problem' | 'approach' | 'stack' | 'note'>> & {
   metricLabel?: string
@@ -105,34 +105,19 @@ export const projectsDe: Record<string, ProjectText> = {
   },
 }
 
-export const timelineDe: TimelineGroup[] = [
+export const timelineDe: Entry[] = [
+  { kind: 'study', year: 2021, date: 'Okt. 2021 – Sep. 2022', title: 'Diplom in Informationstechnologie', org: 'Singapore Institute of Management', points: ['CGPA 3,688 / 4,0.'] },
+  { kind: 'study', year: 2022, date: 'Okt. 2022 – Sep. 2024', title: 'B.Sc. Informatik (Cybersicherheit)', org: 'University of Wollongong, Standort Singapur', points: ['Abschluss mit „Distinction“, WAM 77,69.'] },
   {
-    heading: 'Berufserfahrung',
-    items: [
-      {
-        date: 'März – Mai 2025', title: 'IT-Praktikum', org: 'ALLROUNDERS Inc',
-        points: [
-          'Die Unternehmenswebsite allrounders.io eigenständig geplant, mit React, JavaScript und Tailwind CSS gebaut und veröffentlicht.',
-          'Mit dem Marketing Branding, Bildmaterial und Werbeinhalte unter engem Zeitplan abgestimmt.',
-          'Anwendungsdaten von Bubble.io auf eine eigene React-Plattform migriert.',
-        ],
-      },
+    kind: 'work', year: 2025, date: 'März – Mai 2025', title: 'IT-Praktikum', org: 'ALLROUNDERS Inc',
+    points: [
+      'Die Unternehmenswebsite allrounders.io eigenständig geplant, mit React, JavaScript und Tailwind CSS gebaut und veröffentlicht.',
+      'Mit dem Marketing Branding, Bildmaterial und Werbeinhalte unter engem Zeitplan abgestimmt.',
+      'Anwendungsdaten von Bubble.io auf eine eigene React-Plattform migriert.',
     ],
   },
-  {
-    heading: 'Ausbildung',
-    items: [
-      { date: 'Apr. 2026 – heute', title: 'M.Sc. Data Analytics', org: 'Universität Hildesheim', points: [] },
-      { date: 'Okt. 2022 – Sep. 2024', title: 'B.Sc. Informatik (Cybersicherheit)', org: 'University of Wollongong, Standort Singapur', points: ['Abschluss mit „Distinction“, WAM 77,69.'] },
-      { date: 'Okt. 2021 – Sep. 2022', title: 'Diplom in Informationstechnologie', org: 'Singapore Institute of Management', points: ['CGPA 3,688 / 4,0.'] },
-    ],
-  },
-  {
-    heading: 'Auszeichnungen',
-    items: [
-      { date: '21. Nov. 2026', title: '3. Platz, Smart City Future Hackathon', org: 'Hi Zukunft Werk.Stadt, Hildesheim', points: ['Prototyp eines KI-Beschaffungsagenten, in zwei Tagen von einem Dreierteam gebaut.'] },
-    ],
-  },
+  { kind: 'study', year: 2026, date: 'Apr. 2026 – heute', title: 'M.Sc. Data Analytics', org: 'Universität Hildesheim', points: [] },
+  { kind: 'award', year: 2026, date: '21. Nov. 2026', title: '3. Platz, Smart City Future Hackathon', org: 'Hi Zukunft Werk.Stadt, Hildesheim', points: ['Prototyp eines KI-Beschaffungsagenten, in zwei Tagen von einem Dreierteam gebaut.'] },
 ]
 
 export const skillsDe: SkillGroup[] = [

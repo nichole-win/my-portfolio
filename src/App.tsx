@@ -9,6 +9,8 @@ import Projects from './components/Projects'
 import Timeline from './components/Timeline'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
+import Motto from './components/Motto'
+import { CatEyes } from './components/Cat'
 import Cursor from './components/Cursor'
 
 function useSpotlight() {
@@ -28,7 +30,7 @@ function ThemeToggle() {
   const { t } = useLang()
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a0a0c' : '#f8f9fb')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a0807' : '#f5efe3')
     try { localStorage.setItem('theme', theme) } catch { /* storage blocked */ }
   }, [theme])
   const next = theme === 'dark' ? 'light' : 'dark'
@@ -84,11 +86,16 @@ export default function App() {
         <Manifesto />
         <Projects />
         <Timeline />
+        <Motto />
         <Skills />
         <Contact />
       </main>
-      <footer className="relative z-10 border-t border-line py-8">
-        <div className="shell font-mono text-xs text-muted">© {new Date().getFullYear()} {profile.name} · Hildesheim, {t.country}</div>
+      <footer className="relative z-10 border-t border-line pb-8 pt-14">
+        <div className="shell flex flex-col items-center gap-3 text-center">
+          <CatEyes className="w-28" />
+          <p className="font-mono text-xs text-muted">{t.eyesNote}</p>
+        </div>
+        <div className="shell mt-10 font-mono text-xs text-muted">© {new Date().getFullYear()} {profile.name} · Hildesheim, {t.country}</div>
       </footer>
     </MotionConfig>
   )

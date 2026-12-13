@@ -2,29 +2,31 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0a0a0c;
-  --surface: #101014;
-  --surface-hi: #15151b;
-  --fg: #ededf0;
-  --muted: #a1a1ad;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-hi: rgba(255, 255, 255, 0.2);
-  --accent: #7dd3fc;
-  --on-accent: #04131c;
-  --spot: rgba(125, 211, 252, 0.07);
+  --bg: #0a0807;
+  --surface: #110e0b;
+  --surface-hi: #181310;
+  --fg: #f2ece1;
+  --muted: #a89f90;
+  --line: rgba(255, 236, 200, 0.09);
+  --line-hi: rgba(255, 236, 200, 0.22);
+  --accent: #f3b23c;
+  --on-accent: #1a1004;
+  --spot: rgba(243, 178, 60, 0.07);
+  --cat: #15100c;
 }
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f8f9fb;
-  --surface: #ffffff;
+  --bg: #f5efe3;
+  --surface: #fbf7ee;
   --surface-hi: #ffffff;
-  --fg: #101014;
-  --muted: #52525e;
-  --line: rgba(10, 10, 20, 0.1);
-  --line-hi: rgba(10, 10, 20, 0.26);
-  --accent: #036796;
-  --on-accent: #ffffff;
-  --spot: rgba(3, 103, 150, 0.06);
+  --fg: #1a140c;
+  --muted: #5c5242;
+  --line: rgba(40, 25, 5, 0.12);
+  --line-hi: rgba(40, 25, 5, 0.3);
+  --accent: #8f4f00;
+  --on-accent: #fff8ec;
+  --spot: rgba(143, 79, 0, 0.07);
+  --cat: #1a140c;
 }
 
 @theme inline {
@@ -92,10 +94,23 @@
 .cursor[data-on='1'] span { opacity: 1; }
 
 dialog.case { background: transparent; color: var(--fg); padding: 0; border: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
-dialog.case::backdrop { background: rgba(4, 4, 6, 0.72); }
+dialog.case::backdrop { background: rgba(5, 4, 3, 0.86); }
 html:has(dialog.case[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* project index: dim the rows you are not pointing at */
+@media (hover: hover) {
+  .index:hover .row:not(:hover) { opacity: 0.32; }
+}
+.row { transition: opacity 0.3s; }
+.outline-text { color: transparent; -webkit-text-stroke: 1px var(--line-hi); }
+@keyframes wag { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(16deg); } 60% { transform: rotate(-9deg); } }
+.tail { transform-box: fill-box; transform-origin: 0% 100%; }
+.tail.wag { animation: wag 0.7s ease-in-out; }
+[data-eye] { transform-box: fill-box; transform-origin: center; transition: transform 0.07s; }
+[data-eye].blink { transform: scaleY(0.08); }
+[data-pupil] { transition: transform 0.12s ease-out; }

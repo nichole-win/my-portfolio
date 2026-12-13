@@ -148,12 +148,12 @@ export const umbra: MakeDemo = (lang) => {
       const nd = beam ? dose(nx, ny) : { v: 0, blocked: false }
       const nh = heat(nd.v)
       ctx.save()
-      ctx.strokeStyle = nd.v > 0 ? `hsl(${46 - nh * 84} 92% 60%)` : c.accent
+      ctx.strokeStyle = nd.v > 0 ? `hsl(${46 - nh * 84} 92% 60%)` : c.fg
       ctx.lineWidth = 2.5 * k
       ctx.beginPath(); ctx.arc(nx, ny, 12 * k, 0, Math.PI * 2); ctx.stroke()
-      ctx.fillStyle = c.accent
+      ctx.fillStyle = c.fg
       ctx.beginPath(); ctx.arc(nx, ny, 6 * k, 0, Math.PI * 2); ctx.fill(); ctx.restore()
-      label(f, de ? 'Sie' : 'you', nx, ny + 24 * k, { align: 'center', color: c.accent, size: 9.5 })
+      label(f, de ? 'Sie' : 'you', nx, ny + 24 * k, { align: 'center', color: c.fg, size: 9.5 })
 
       const rx = w * 0.97
       label(f, `${de ? 'Dosis' : 'dose'} ${nd.v.toFixed(2)}`, rx, h * 0.06, { align: 'right', color: c.fg, size: 10.5 })

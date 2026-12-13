@@ -165,40 +165,23 @@ export const projects: Project[] = [
   },
 ]
 
-export interface TimelineGroup {
-  heading: string
-  items: { date: string; title: string; org: string; points: string[] }[]
-}
+export interface Entry { kind: 'work' | 'study' | 'award'; year: number; date: string; title: string; org: string; points: string[] }
 export interface SkillGroup { domain: string; items: string[] }
 
-export const timeline: TimelineGroup[] = [
+// oldest first: the page reads like a story
+export const timeline: Entry[] = [
+  { kind: 'study', year: 2021, date: 'Oct 2021 – Sep 2022', title: 'Diploma in Information Technology', org: 'Singapore Institute of Management', points: ['CGPA 3.688 / 4.0.'] },
+  { kind: 'study', year: 2022, date: 'Oct 2022 – Sep 2024', title: 'BSc Computer Science (Cyber Security)', org: 'University of Wollongong, Singapore campus', points: ['Graduated with Distinction, WAM 77.69.'] },
   {
-    heading: 'Experience',
-    items: [
-      {
-        date: 'Mar – May 2025', title: 'IT Intern', org: 'ALLROUNDERS Inc',
-        points: [
-          'Independently planned, built and deployed the company website, allrounders.io, with React, JavaScript and Tailwind CSS.',
-          'Coordinated with marketing on branding, imagery and promotional content to a tight deadline.',
-          'Migrated application data from Bubble.io to a custom React platform.',
-        ],
-      },
+    kind: 'work', year: 2025, date: 'Mar – May 2025', title: 'IT Intern', org: 'ALLROUNDERS Inc',
+    points: [
+      'Independently planned, built and deployed the company website, allrounders.io, with React, JavaScript and Tailwind CSS.',
+      'Coordinated with marketing on branding, imagery and promotional content to a tight deadline.',
+      'Migrated application data from Bubble.io to a custom React platform.',
     ],
   },
-  {
-    heading: 'Education',
-    items: [
-      { date: 'Apr 2026 – now', title: 'MSc Data Analytics', org: 'University of Hildesheim, Germany', points: [] },
-      { date: 'Oct 2022 – Sep 2024', title: 'BSc Computer Science (Cyber Security)', org: 'University of Wollongong, Singapore campus', points: ['Graduated with Distinction, WAM 77.69.'] },
-      { date: 'Oct 2021 – Sep 2022', title: 'Diploma in Information Technology', org: 'Singapore Institute of Management', points: ['CGPA 3.688 / 4.0.'] },
-    ],
-  },
-  {
-    heading: 'Awards',
-    items: [
-      { date: '21 Nov 2026', title: '3rd Place, Smart City Future Hackathon', org: 'Hi Zukunft Werk.Stadt, Hildesheim', points: ['AI procurement agent prototype, built by a team of three in two days.'] },
-    ],
-  },
+  { kind: 'study', year: 2026, date: 'Apr 2026 – now', title: 'MSc Data Analytics', org: 'University of Hildesheim, Germany', points: [] },
+  { kind: 'award', year: 2026, date: '21 Nov 2026', title: '3rd Place, Smart City Future Hackathon', org: 'Hi Zukunft Werk.Stadt, Hildesheim', points: ['AI procurement agent prototype, built by a team of three in two days.'] },
 ]
 
 export const skills: SkillGroup[] = [
