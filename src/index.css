@@ -114,3 +114,5 @@ html:has(dialog.case[open]) { overflow: hidden; }
 [data-eye] { transform-box: fill-box; transform-origin: center; transition: transform 0.07s; }
 [data-eye].blink { transform: scaleY(0.08); }
 [data-pupil] { transition: transform 0.12s ease-out; }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-9px); } 50% { transform: translateY(0); } 70% { transform: translateY(-4px); } }
+.hop { animation: hop 0.8s ease-out; }

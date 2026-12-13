@@ -55,7 +55,21 @@ export function BlackCat({ className = '' }: { className?: string }) {
   useEyes(ref)
   const [say, setSay] = useState('')
   const [wag, setWag] = useState(false)
+  const [hop, setHop] = useState(false)
+  const touched = useRef(false)
+  useEffect(() => {
+    const hint = () => {
+      if (touched.current) return
+      setWag(true); setHop(true)
+      setTimeout(() => { setWag(false); setHop(false) }, 900)
+    }
+    const first = setTimeout(() => { if (!touched.current) { setSay(t.catHint); setTimeout(() => setSay(''), 2600) } }, 3500)
+    const every = setInterval(hint, 6500)
+    const kick = setTimeout(hint, 2000)
+    return () => { clearTimeout(first); clearTimeout(kick); clearInterval(every) }
+  }, [t.catHint])
   const pet = () => {
+    touched.current = true
     setSay(t.catSays[Math.floor(Math.random() * t.catSays.length)])
     setWag(true)
     setTimeout(() => setWag(false), 750)
@@ -64,7 +78,7 @@ export function BlackCat({ className = '' }: { className?: string }) {
   return (
     <div className={className}>
       {say && <span role="status" className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-line-hi bg-surface px-2.5 py-1 font-mono text-xs text-fg">{say}</span>}
-      <button onClick={pet} aria-label={t.petCat} className="block w-full" data-cursor="pet">
+      <button onClick={pet} aria-label={t.petCat} className={`block w-full ${hop ? 'hop' : ''}`} data-cursor="pet">
         <svg ref={ref} viewBox="0 0 220 250" aria-hidden className="block w-full" style={{ filter: 'drop-shadow(0 0 7px rgba(243,178,60,0.16))' }}>
           <path className={`tail ${wag ? 'wag' : ''}`} d="M152 236C208 236 216 170 190 142" fill="none" stroke="var(--cat)" strokeWidth="13" strokeLinecap="round" />
           <g fill="var(--cat)" stroke="var(--accent)" strokeOpacity=".8" strokeWidth="1.2" strokeLinejoin="round">

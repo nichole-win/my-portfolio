@@ -27,7 +27,11 @@ export default function Hero() {
     const b = setInterval(() => setG((i) => (i + 1) % t.hello.length), 2400)
     return () => { clearInterval(a); clearInterval(b) }
   }, [t.hello.length])
-  const strong = (i: number) => <strong className="font-bold text-accent">{t.domains[i]}</strong>
+  const motto = (() => {
+    const re = new RegExp(`(${t.mottoHi.join('|')})`, 'g')
+    return <>“{t.motto.split(re).map((part, i) => (t.mottoHi.includes(part) ? <span key={i} className="text-accent">{part}</span> : part))}”</>
+  })()
+  const strong = (i: number) => <strong className="font-semibold text-fg">{t.domains[i]}</strong>
 
   return (
     <section id="top" className="relative overflow-hidden border-b border-line">
@@ -42,15 +46,19 @@ export default function Hero() {
             <ParticlePortrait src={`${import.meta.env.BASE_URL}portrait.jpg`} label={t.portraitAlt} />
           </div>
 
+          <motion.blockquote {...rise(0.1)} className="absolute left-0 top-4 z-20 hidden max-w-[27rem] text-[clamp(2.2rem,3.9vw,3.6rem)] font-extrabold leading-[1.04] tracking-[-0.04em] [text-shadow:0_2px_30px_var(--bg)] lg:block">
+            {motto}
+          </motion.blockquote>
+
           <div className="relative z-20 -mt-12 w-full lg:absolute lg:inset-x-0 lg:bottom-3 lg:mt-0 lg:flex lg:items-end lg:justify-between lg:gap-10">
             <div>
               <h1 aria-label={profile.name} className="text-[clamp(2.7rem,8.6vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.045em] [text-shadow:0_2px_36px_var(--bg),0_0_8px_var(--bg)]">
                 <ReactiveText lines={['Nann Wutt', 'Yee Win']} />
               </h1>
-              <motion.p {...rise(0.1)} className="mt-5 max-w-[22rem] border-l-2 border-accent pl-4 text-base font-medium italic leading-snug sm:text-lg">“{t.motto}”</motion.p>
+              <motion.blockquote {...rise(0.1)} className="mt-6 max-w-md text-[clamp(1.7rem,7vw,2.3rem)] font-extrabold leading-[1.08] tracking-[-0.035em] lg:hidden">{motto}</motion.blockquote>
             </div>
             <div className="mt-6 max-w-[21rem] lg:mt-0 lg:pb-2">
-              <motion.p {...rise(0.15)} className="text-lg leading-snug sm:text-xl">
+              <motion.p {...rise(0.15)} className="text-base leading-snug text-muted">
                 {t.heroLead}{strong(0)}, {strong(1)}{t.heroJoin}{strong(2)}{t.heroTail}
               </motion.p>
               <motion.p {...rise(0.2)} className="mt-3 text-sm leading-relaxed text-muted">{t.heroBody}</motion.p>
