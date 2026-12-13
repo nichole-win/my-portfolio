@@ -43,9 +43,12 @@ export default function Hero() {
           </div>
 
           <div className="relative z-20 -mt-12 w-full lg:absolute lg:inset-x-0 lg:bottom-3 lg:mt-0 lg:flex lg:items-end lg:justify-between lg:gap-10">
-            <h1 aria-label={profile.name} className="text-[clamp(2.7rem,8.6vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.045em] [text-shadow:0_2px_36px_var(--bg),0_0_8px_var(--bg)]">
-              <ReactiveText lines={['Nann Wutt', 'Yee Win']} />
-            </h1>
+            <div>
+              <h1 aria-label={profile.name} className="text-[clamp(2.7rem,8.6vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.045em] [text-shadow:0_2px_36px_var(--bg),0_0_8px_var(--bg)]">
+                <ReactiveText lines={['Nann Wutt', 'Yee Win']} />
+              </h1>
+              <motion.p {...rise(0.1)} className="mt-5 max-w-[22rem] border-l-2 border-accent pl-4 text-base font-medium italic leading-snug sm:text-lg">“{t.motto}”</motion.p>
+            </div>
             <div className="mt-6 max-w-[21rem] lg:mt-0 lg:pb-2">
               <motion.p {...rise(0.15)} className="text-lg leading-snug sm:text-xl">
                 {t.heroLead}{strong(0)}, {strong(1)}{t.heroJoin}{strong(2)}{t.heroTail}

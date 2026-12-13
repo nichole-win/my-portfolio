@@ -9,7 +9,7 @@ import Projects from './components/Projects'
 import Timeline from './components/Timeline'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
-import Motto from './components/Motto'
+import SoundToggle from './components/SoundToggle'
 import { CatEyes } from './components/Cat'
 import Cursor from './components/Cursor'
 
@@ -76,6 +76,7 @@ export default function App() {
           </nav>
           <div className="flex items-center gap-2">
             <LanguageToggle />
+            <SoundToggle />
             <ThemeToggle />
           </div>
         </div>
@@ -86,7 +87,6 @@ export default function App() {
         <Manifesto />
         <Projects />
         <Timeline />
-        <Motto />
         <Skills />
         <Contact />
       </main>

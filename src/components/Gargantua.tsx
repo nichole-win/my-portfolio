@@ -22,7 +22,7 @@ export default function Gargantua({ target }: { target: RefObject<HTMLElement | 
     const ring = new Uint8Array(N)
     const cols: string[] = new Array(N)
     for (let i = 0; i < N; i++) {
-      ring[i] = Math.random() < 0.2 ? 1 : 0
+      ring[i] = 0
       rad[i] = ring[i] ? 1 + Math.random() * 0.05 : 1.22 + Math.pow(Math.random(), 1.5) * 2.7
       ang[i] = Math.random() * Math.PI * 2
       spd[i] = ((ring[i] ? 0.9 : 0.5) / Math.pow(rad[i], 1.5)) * (0.85 + Math.random() * 0.3)
@@ -49,11 +49,13 @@ export default function Gargantua({ target }: { target: RefObject<HTMLElement | 
     const frame = (dt: number) => {
       ctx.clearRect(0, 0, w, h)
       const prox = Math.max(0, 1 - Math.hypot(ptr.x - cx, ptr.y - cy) / (R * 6))
-      const g = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 3.6)
-      g.addColorStop(0, `rgba(${acc[0]},${acc[1]},${acc[2]},${light ? 0.12 : 0.24 + prox * 0.1})`)
+      // a soft horizontal glow along the disk, not a round halo
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(1, 0.42)
+      const g = ctx.createRadialGradient(0, 0, R * 0.5, 0, 0, R * 4.2)
+      g.addColorStop(0, `rgba(${acc[0]},${acc[1]},${acc[2]},${light ? 0.1 : 0.2 + prox * 0.1})`)
       g.addColorStop(1, `rgba(${acc[0]},${acc[1]},${acc[2]},0)`)
       ctx.globalCompositeOperation = 'source-over'
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h)
+      ctx.fillStyle = g; ctx.fillRect(-R * 5, -R * 5, R * 10, R * 10); ctx.restore()
       ctx.globalCompositeOperation = light ? 'source-over' : 'lighter'
       for (let i = 0; i < N; i++) {
         ang[i] += spd[i] * dt * (1 + 2.4 * prox)
